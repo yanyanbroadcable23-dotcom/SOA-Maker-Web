@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SOA Maker</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        .no-print { display: block; }
+
+        .preview-mode {
+            display: block !important;
+            box-sizing: border-box;
+        }
+        .preview-mode * {
+            margin: 0 !important;
+            padding: 0 !important;
+            line-height: 1.1 !important;
+        }
+        .preview-mode .header-section { margin-top: 0in !important; margin-bottom: 0.01in !important; }
+        .preview-mode .bill-summary-section { margin-top: 0.01in !important; margin-bottom: 0.01in !important; }
+        .preview-mode .detailed-charges-section { margin-top: 0.01in !important; margin-bottom: 0.01in !important; max-height: 3.0in !important; overflow: hidden !important; }
+        .preview-mode .account-notes-section { margin-top: 0.01in !important; margin-bottom: 0.01in !important; }
+        .preview-mode .payment-portal-section { margin-top: 0.01in !important; margin-bottom: 0.01in !important; }
+        .preview-mode .footer-section { margin-top: 0.01in !important; padding-top: 0.01in !important; }
+
+        @media print {
+            body {
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+                margin: 0 !important;
+                padding: 0 !important;
+                background-color: #ffffff !important;
+                height: 11.69in !important;
+                overflow: hidden !important;
+            }
+            .no-print { display: none; }
+            .print-area {
+                position: absolute;
+                top: 0;
+                left: 0;
+                width: 8.27in !important;
+                height: 11.69in !important;
+                margin: 0 !important;
+                padding: 0.1in !important;
+                border: none;
+                box-shadow: none !important;
+                background-color: #ffffff !important;
+                font-family: 'Inter', sans-serif;
+                font-size: 9.5pt;
+                color: #333;
+                transform: none !important;
+                transform-origin: top left !important;
+                display: block !important;
+                overflow: hidden !important;
+                flex-shrink: 0 !important;
+            }
+            .print-area * {
+                margin: 0 !important;
+                padding: 0 !important;
+                line-height: 1.1 !important;
+            }
+            .print-area > div {
+                box-sizing: border-box;
+                page-break-after: avoid; 
+            }
+            .print-area table {
+                width: 100%;
+                border-collapse: collapse;
+            }
+            .print-area th, .print-area td {
+                padding: 1px 3px !important;
+                border: 1px solid #e2e8f0;
+                vertical-align: top;
+            }
+            .print-area th {
+                background-color: #f8f8f8;
+            }
+            .currency-cell {
+                white-space: nowrap;
+            }
+            .print-area .header-section,
+            .print-area .bill-summary-section,
+            .print-area .detailed-charges-section,
+            .print-area .account-notes-section,
+            .print-area .payment-portal-section,
+            .print-area .footer-section {
+                page-break-inside: avoid !important;
+            }
+        }
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+    </style>
+</head>
+<body class="bg-gray-100 flex flex-col h-screen">
+
+    <div class="no-print bg-white py-2 px-4 shadow-md flex justify-between items-center">
+        <h1 class="text-2xl font-bold text-gray-700 flex items-center">
+            <img src="broad-logo.png" alt="Broad Company Logo" class="h-[45px] mr-2">
+            SOA Maker
+        </h1>
+    </div>
+
+    <div class="flex flex-1 p-6 space-x-6 overflow-hidden">
+        <div class="no-print w-1/3 bg-white p-6 rounded-lg shadow-lg overflow-y-auto">
+            <h2 class="text-xl font-semibold mb-4 text-gray-800">Enter SOA Details</h2>
+            <div class="space-y-3">
+                <p class="font-bold text-gray-700">Company Details (Fixed):</p>
+                <p class="text-sm text-gray-600">BROADCABLE COMMUNICATIONS INC.</p>
+                <p class="text-sm text-gray-600">912 MARBEA SUBDIVISION, MAGALANG, PAMPANGA, 2011</p>
+                <p class="text-sm text-gray-600">Tel: 045-3434-580 | Fax: 045-3434-580 | Email: broadcablecommunications@yahoo.com</p>
+                <hr class="my-4 border-gray-200">
+
+                <label for="input-soa-date" class="text-sm text-gray-500">Due Date:</label>
+                <input type="date" id="input-soa-date" class="w-full p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500">
+                <input type="text" id="input-customer-id" placeholder="Customer ID" class="w-full p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500">
+                <hr class="my-4 border-gray-200">
+
+                <input type="text" id="input-customer-name" placeholder="Customer Name" class="w-full p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500">
+                <input type="text" id="input-customer-address-street" placeholder="Street/Barangay/House No." class="w-full p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500">
+                <select id="input-customer-address-municipality" class="w-full p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500">
+                    <option value="">Select Municipality/Province</option>
+                    <option value="MAGALANG PAMPANGA">MAGALANG PAMPANGA</option>
+                    <option value="ARAYAT PAMPANGA">ARAYAT PAMPANGA</option>
+                    <option value="STA. ANA PAMPANGA">STA. ANA PAMPANGA</option>
+                    <option value="MEXICO PAMPANGA">MEXICO PAMPANGA</option>
+                </select>
+                <input type="text" id="input-service-plan" placeholder="Service Plan (e.g., 50 MBPS)" class="w-full p-2 border rounded-md focus:ring-blue-500 focus:border-blue-500">
+                <hr class="my-4 border-gray-200">
+
+                <h3 class="text-lg font-semibold mb-2 text-gray-800">Detailed Charges Table</h3>
+                <div id="detailed-charges-inputs" class="space-y-2"></div>
+                <button id="add-prev-balance-row" class="w-full bg-blue-500 text-white px-4 py-2 rounded-md shadow hover:bg-blue-600 transition duration-200 mt-2">Add Previous Balance</button>
+                <button id="add-current-bill-row" class="w-full bg-green-500 text-white px-4 py-2 rounded-md shadow hover:bg-green-600 transition duration-200 mt-2">Add Current Bill</button>
+                <hr class="my-4 border-gray-200">
+
+                <div class="flex space-x-2 pt-4">
+                    <button id="btn-print-soa" class="flex-1 bg-green-500 text-white px-4 py-2 rounded-md shadow hover:bg-green-600 transition duration-200">Print SOA</button>
+                    <button id="btn-save-pdf" class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-md shadow hover:bg-blue-700 transition duration-200">Save as PDF</button>
+                    <button id="btn-clear" class="flex-1 bg-red-500 text-white px-4 py-2 rounded-md shadow hover:bg-red-600 transition duration-200">Clear Form</button>
+                </div>
+
+                <div class="mt-8 p-4 bg-yellow-50 rounded-lg border border-yellow-300 text-sm text-gray-800">
+                    <p class="font-bold text-yellow-800 mb-2">Printing Guide for A4 SOA:</p>
+                    <ol class="list-decimal list-inside space-y-2">
+                        <li>Ensure your printer is loaded with A4 paper.</li>
+                        <li>Open the saved PDF file and go to Print.</li>
+                        <li>In the print dialog, select **Paper Size: A4**.</li>
+                        <li>Ensure **Scale** is set to **100%** or **Actual Size**.</li>
+                        <li>Remember to uncheck **Headers and footers** in print settings.</li>
+                    </ol>
+                    <p class="text-right italic mt-4">- Mark Ian Tolentino</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="flex-1 flex items-center justify-center p-4">
+            <div id="soa-preview"
+                 class="print-area bg-white w-[8.27in] h-[11.69in] shadow-xl border border-gray-300 text-gray-800 leading-normal preview-mode"
+                 style="font-family: 'Inter', sans-serif; font-size: 9.5pt; padding: 0.1in; transform: scale(0.8); transform-origin: center center;">
+            </div>
+        </div>
+    </div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const inputs = {
+                soaDate: document.getElementById('input-soa-date'),
+                customerId: document.getElementById('input-customer-id'),
+                customerName: document.getElementById('input-customer-name'),
+                customerAddressStreet: document.getElementById('input-customer-address-street'),
+                customerAddressMunicipality: document.getElementById('input-customer-address-municipality'),
+                servicePlan: document.getElementById('input-service-plan'),
+            };
+
+            const soaPreview = document.getElementById('soa-preview');
+            const btnPrintSoa = document.getElementById('btn-print-soa');
+            const btnClear = document.getElementById('btn-clear');
+            const btnSavePdf = document.getElementById('btn-save-pdf');
+            const addPrevBalanceRowBtn = document.getElementById('add-prev-balance-row');
+            const addCurrentBillRowBtn = document.getElementById('add-current-bill-row');
+            const detailedChargesInputsDiv = document.getElementById('detailed-charges-inputs');
+
+            let chargeRows = [];
+
+            const COMPANY_NAME = 'BROADCABLE COMMUNICATIONS INC.';
+            const COMPANY_ADDRESS = '912 MARBEA SUBDIVISION, MAGALANG, PAMPANGA, 2011';
+            const COMPANY_CONTACT = 'Tel: 045-3434-580 | Fax: 045-3434-580 | Email: broadcablecommunications@yahoo.com';
+            
+            const PAYMENT_PORTAL_URL = 'https://broadcable.nexlogic.ph';
+            const PAYMENT_QR_IMAGE = 'qr.png';
+
+            function formatDate(dateString) {
+                if (!dateString) return '';
+                const date = new Date(dateString);
+                const year = date.getFullYear();
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                return `${month}-${day}-${year}`;
+            }
+
+            function formatShortDate(dateString) {
+                if (!dateString) return '';
+                const date = new Date(dateString);
+                const month = String(date.getMonth() + 1).padStart(2, '0');
+                const day = String(date.getDate()).padStart(2, '0');
+                const year = String(date.getFullYear()).slice(-2);
+                return `${month}/${day}/${year}`;
+            }
+
+            function formatCurrency(value) {
+                const num = parseFloat(value);
+                if (isNaN(num)) return 'P0.00';
+                return `P${num.toLocaleString('en-PH', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+            }
+
+            function addChargeRow(type = 'regular', date = '', invoice = '', description = '', charges = '', credits = '', billingStartDate = '') {
+                const rowId = `charge-row-${Date.now()}-${Math.random().toString(36).substr(2, 9)}`;
+                chargeRows.push({ id: rowId, type, date, invoice, description, charges, credits, billingStartDate });
+                renderChargeRows();
+            }
+
+            function removeChargeRow(id) {
+                chargeRows = chargeRows.filter(row => row.id !== id);
+                renderChargeRows();
+            }
+
+            function renderChargeRows() {
+                detailedChargesInputsDiv.innerHTML = '';
+                chargeRows.forEach(row => {
+                    const rowDiv = document.createElement('div');
+                    rowDiv.id = row.id;
+                    rowDiv.className = 'flex flex-col space-y-1 border p-2 rounded-md bg-gray-50';
+                    
+                    let descriptionInput = `<input type="text" class="w-full p-1 border rounded-md text-sm" placeholder="Description" value="${row.description}" data-field="description" data-row-id="${row.id}">`;
+                    let chargesInput = `<input type="number" class="w-full p-1 border rounded-md text-sm" placeholder="Charges" value="${row.charges}" data-field="charges" data-row-id="${row.id}">`;
+                    let creditsInput = `<input type="number" class="w-full p-1 border rounded-md text-sm" placeholder="Credits" value="${row.credits}" data-field="credits" data-row-id="${row.id}">`;
+                    let billingDateInput = '';
+
+                    if (row.type === 'previous_balance') {
+                        descriptionInput = `<input type="text" class="w-full p-1 border rounded-md text-sm bg-gray-100" value="Previous Balance" data-field="description" data-row-id="${row.id}" readonly>`;
+                        billingDateInput = `
+                            <label class="text-xs text-gray-500">Billing Start Date:</label>
+                            <input type="date" class="w-full p-1 border rounded-md text-sm" value="${row.billingStartDate}" data-field="billingStartDate" data-row-id="${row.id}">
+                        `;
+                    } else if (row.type === 'current_bill') {
+                        descriptionInput = `<input type="text" class="w-full p-1 border rounded-md text-sm bg-gray-100" value="CURRENT BILL" data-field="description" data-row-id="${row.id}" readonly>`;
+                        billingDateInput = `
+                            <label class="text-xs text-gray-500">Billing Start Date:</label>
+                            <input type="date" class="w-full p-1 border rounded-md text-sm" value="${row.billingStartDate}" data-field="billingStartDate" data-row-id="${row.id}">
+                        `;
+                    }
+
+                    rowDiv.innerHTML = `
+                        <input type="date" class="w-full p-1 border rounded-md text-sm" placeholder="Date" value="${row.date}" data-field="date" data-row-id="${row.id}">
+                        <input type="text" class="w-full p-1 border rounded-md text-sm" placeholder="Invoice #" value="${row.invoice}" data-field="invoice" data-row-id="${row.id}">
+                        ${descriptionInput}
+                        ${billingDateInput}
+                        ${chargesInput}
+                        ${creditsInput}
+                        <button class="remove-charge-row bg-red-400 text-white px-2 py-1 rounded-md text-xs hover:bg-red-500" data-row-id="${row.id}">Remove</button>
+                    `;
+                    detailedChargesInputsDiv.appendChild(rowDiv);
+
+                    rowDiv.querySelectorAll('input, textarea').forEach(input => {
+                        input.addEventListener('input', (e) => {
+                            const field = e.target.dataset.field;
+                            const updatedValue = e.target.value;
+                            const rowId = e.target.dataset.rowId;
+                            const index = chargeRows.findIndex(r => r.id === rowId);
+                            if (index !== -1) {
+                                chargeRows[index][field] = updatedValue;
+                                updatePreview();
+                            }
+                        });
+                        if (input.type === 'date') {
+                            input.addEventListener('change', updatePreview);
+                        }
+                    });
+
+                    rowDiv.querySelector('.remove-charge-row').addEventListener('click', (e) => {
+                        const rowId = e.target.dataset.rowId;
+                        removeChargeRow(rowId);
+                    });
+                });
+                updatePreview();
+            }
+
+            function updatePreview() {
+                const soaDate = formatDate(inputs.soaDate.value) || 'MM-DD-YYYY';
+                const customerId = inputs.customerId.value || 'CUSTOMER ID';
+                const customerName = inputs.customerName.value || 'CUSTOMER NAME';
+                const customerAddressStreet = inputs.customerAddressStreet.value || 'Street/Barangay/House No.';
+                const customerAddressMunicipality = inputs.customerAddressMunicipality.value || 'Municipality/Province';
+                const customerAddress = `${customerAddressStreet} ${customerAddressMunicipality}`.trim();
+
+                const servicePlan = inputs.servicePlan.value || 'SERVICE PLAN';
+                let disconnectionDate = '';
+
+                if (inputs.soaDate.value) {
+                    const dueDateObj = new Date(inputs.soaDate.value);
+                    dueDateObj.setDate(dueDateObj.getDate() + 3);
+                    disconnectionDate = formatDate(dueDateObj.toISOString().split('T')[0]);
+                }
+
+                let totalPreviousBalance = 0;
+                let totalCurrentBill = 0;
+                let totalNewCharges = 0;
+                let detailedChargesTableRows = '';
+
+                if (chargeRows.length > 0) {
+                    detailedChargesTableRows = chargeRows.map(row => {
+                        const charges = parseFloat(row.charges || '0') || 0;
+                        const credits = parseFloat(row.credits || '0') || 0;
+                        const lineTotal = charges + credits;
+                        
+                        if (row.type === 'previous_balance') {
+                            totalPreviousBalance += lineTotal;
+                        } else if (row.type === 'current_bill') {
+                            totalCurrentBill += lineTotal;
+                        } else {
+                            totalNewCharges += lineTotal;
+                        }
+
+                        let descriptionDisplay = row.description;
+                        if ((row.type === 'previous_balance' || row.type === 'current_bill') && row.billingStartDate) {
+                            const startDate = new Date(row.billingStartDate);
+                            const endDate = new Date(startDate);
+                            endDate.setMonth(startDate.getMonth() + 1);
+                            descriptionDisplay += ` ${formatShortDate(startDate.toISOString().split('T')[0])} - ${formatShortDate(endDate.toISOString().split('T')[0])}`;
+                        }
+
+                        return `
+                            <tr>
+                                <td class="py-0.5 px-1 border-b border-gray-200 text-left">${formatDate(row.date)}</td>
+                                <td class="py-0.5 px-1 border-b border-gray-200 text-left">${row.invoice}</td>
+                                <td class="py-0.5 px-1 border-b border-gray-200 text-left">${descriptionDisplay}</td>
+                                <td class="py-0.5 px-1 border-b border-gray-200 text-right currency-cell">${formatCurrency(charges)}</td>
+                                <td class="py-0.5 px-1 border-b border-gray-200 text-right currency-cell">${formatCurrency(credits)}</td>
+                                <td class="py-0.5 px-1 border-b border-gray-200 text-right currency-cell">${formatCurrency(lineTotal)}</td>
+                            </tr>
+                        `;
+                    }).join('');
+                } else {
+                    detailedChargesTableRows = `
+                        <tr>
+                            <td colspan="6" class="py-0.5 px-1 border-b border-gray-200 text-center">No detailed charges entered.</td>
+                        </tr>
+                    `;
+                }
+
+                const totalBalanceDue = totalPreviousBalance + totalCurrentBill + totalNewCharges;
+
+                const formattedTotalBalanceDue = formatCurrency(totalBalanceDue);
+                const formattedPreviousBalance = formatCurrency(totalPreviousBalance);
+                const formattedCurrentBill = formatCurrency(totalCurrentBill);
+                const formattedNewCharges = formatCurrency(totalNewCharges);
+
+                soaPreview.innerHTML = `
+                    <div class="header-section">
+                        <div class="flex justify-between items-start">
+                            <div>
+                                <img src="broad-logo.png" alt="Company Logo" class="h-[40px] w-auto">
+                                <h1 class="text-lg font-bold text-gray-800 leading-tight">${COMPANY_NAME}</h1>
+                                <p class="text-[10px] leading-tight text-gray-600">${COMPANY_ADDRESS}</p>
+                                <p class="text-[10px] leading-tight text-gray-600">${COMPANY_CONTACT}</p>
+                            </div>
+                            <div class="text-right">
+                                <h2 class="text-xl font-extrabold text-gray-800 leading-tight">Statement</h2>
+                                <p class="text-xs leading-tight">Due Date: <span class="font-medium">${soaDate}</span></p>
+                                <p class="text-xs leading-tight">Customer ID: <span class="font-bold text-gray-800">${customerId}</span></p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="flex justify-between bill-summary-section">
+                        <div class="w-1/2 pr-1">
+                            <div class="p-1 bg-gray-50 border border-gray-300 rounded-md h-full text-xs">
+                                <h3 class="font-semibold text-gray-800 leading-tight">Bill To:</h3>
+                                <p class="font-medium leading-tight">${customerName}</p>
+                                <p class="leading-tight">${customerAddress}</p>
+                                <p class="leading-tight">${servicePlan}</p>
+                            </div>
+                        </div>
+                        <div class="w-1/2 pl-1">
+                            <div class="border border-gray-300 rounded-md overflow-hidden h-full text-xs">
+                                <div class="bg-gray-100 p-0.5 font-semibold text-gray-800 border-b border-gray-300 leading-tight">Account Summary</div>
+                                <div class="p-1 grid grid-cols-2 gap-0.5">
+                                    <div class="flex justify-between col-span-2 leading-tight"><span>Previous Balance:</span> <span class="font-medium">${formattedPreviousBalance}</span></div>
+                                    <div class="flex justify-between col-span-2 leading-tight"><span>Current Bill:</span> <span class="font-medium">${formattedCurrentBill}</span></div>
+                                    <div class="flex justify-between col-span-2 leading-tight"><span>New Charges:</span> <span class="font-medium">${formattedNewCharges}</span></div>
+                                    <div class="col-span-2 border-t border-gray-200 pt-0.5 flex justify-between font-bold text-gray-800 text-sm leading-tight">
+                                        <span>Total Balance Due:</span> <span>${formattedTotalBalanceDue}</span>
+                                    </div>
+                                    <div class="col-span-2 text-right font-bold text-gray-800 leading-tight">
+                                        Disconnection Date: ${disconnectionDate}
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border border-gray-300 rounded-md overflow-hidden flex-grow detailed-charges-section">
+                        <div class="bg-gray-100 p-0.5 font-semibold text-gray-800 border-b border-gray-300 text-xs leading-tight">Detailed Charges</div>
+                        <table class="min-w-full bg-white text-xs">
+                            <thead>
+                                <tr>
+                                    <th class="text-left py-0.5 px-1 border-b border-gray-200 bg-gray-50 w-[12%]">Due Date</th>
+                                    <th class="text-left py-0.5 px-1 border-b border-gray-200 bg-gray-50 w-[12%]">Invoice #</th>
+                                    <th class="text-left py-0.5 px-1 border-b border-gray-200 bg-gray-50 w-[36%]">Description</th>
+                                    <th class="text-right py-0.5 px-1 border-b border-gray-200 bg-gray-50 w-[13%]">Charges</th>
+                                    <th class="text-right py-0.5 px-1 border-b border-gray-200 bg-gray-50 w-[13%]">Credits</th>
+                                    <th class="text-right py-0.5 px-1 border-b border-gray-200 bg-gray-50 w-[14%]">Line Total</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                ${detailedChargesTableRows}
+                            </tbody>
+                        </table>
+                    </div>
+
+                    <div class="p-1 bg-gray-50 border border-gray-200 rounded-md flex flex-col account-notes-section text-xs">
+                        <div class="w-full text-right font-bold leading-tight">
+                            Account Current Balance ${formatCurrency(totalBalanceDue)}
+                        </div>
+                        <div class="w-full text-left leading-tight">
+                            <p>Please attach BIR 2307 form upon releasing payment.</p>
+                        </div>
+                    </div>
+
+                    <div class="p-1 bg-gray-50 border border-gray-200 rounded-md flex flex-col payment-portal-section">
+                        <div class="flex items-center space-x-2">
+                            <img src="${PAYMENT_QR_IMAGE}" alt="Payment Portal QR Code" class="w-20 h-20 object-contain border bg-white p-0.5 rounded flex-shrink-0">
+                            <div class="flex-1 text-[10px] text-gray-700 leading-tight space-y-0.5">
+                                <h3 class="font-bold text-xs text-gray-900">📱 Pay Your Internet Bill Online</h3>
+                                <p class="font-semibold text-gray-800">Just follow these simple steps:</p>
+                                <p>1. Go to <span class="text-blue-600 font-medium underline">${PAYMENT_PORTAL_URL}</span></p>
+                                <p>2. Select "Pay Internet Bill"</p>
+                                <p>3. Enter your Account ID and payment amount.</p>
+                                <p>4. Choose your preferred payment method and complete your transaction.</p>
+                            </div>
+                            <div class="w-[36%] text-[10px] text-gray-700 leading-tight border-l pl-2 border-gray-200">
+                                <p class="font-bold text-gray-800 mb-0.5">Accepted Payment Methods</p>
+                                <p class="text-[9px] text-gray-600 leading-snug">Credit & Debit Cards, GCash & GrabPay, BPI Online, UnionBank Online, BDO Online, LandBank Online, Metrobank Online, QRPH, BillEase</p>
+                            </div>
+                        </div>
+                        <div class="mt-0.5 pt-0.5 border-t border-gray-200 text-center text-[10px] font-medium text-gray-800">
+                            Stay connected without the hassle. Pay your internet bill online anytime, anywhere.
+                        </div>
+                    </div>
+
+                    <div class="text-center text-[10px] text-gray-500 pt-0.5 border-t border-gray-200 footer-section space-y-0.2">
+                        <p class="leading-tight">Your account balance is ${formattedTotalBalanceDue}. Please make your payment to cover the balance by the due date.</p>
+                        <p class="leading-tight">Make all checks payable to BROADCABLE COMMUNICATIONS INC.</p>
+                        <p class="font-bold text-sm text-gray-800 leading-tight">Thank you for your business!</p>
+                        <p class="leading-tight">Should you have any enquiries concerning this statement, please contact 09338103986/09175861966</p>
+                        <p class="leading-tight">912 MARBEA SUBDIVISION, MAGALANG, PAMPANGA, 2011</p>
+                    </div>
+                `;
+            }
+
+            inputs.soaDate.addEventListener('input', () => {
+                updatePreview();
+            });
+
+            for (const key in inputs) {
+                if (inputs.hasOwnProperty(key)) {
+                    const inputElement = inputs[key];
+                    if (inputElement) {
+                        if (inputElement.type === 'date') {
+                            inputElement.addEventListener('change', updatePreview);
+                        } else {
+                            inputElement.addEventListener('input', updatePreview);
+                        }
+                    }
+                }
+            }
+
+            addPrevBalanceRowBtn.addEventListener('click', () => addChargeRow('previous_balance', inputs.soaDate.value, '', 'Previous Balance', '', '', ''));
+            addCurrentBillRowBtn.addEventListener('click', () => addChargeRow('current_bill', inputs.soaDate.value, '', `CURRENT BILL`, '', '', ''));
+            
+            btnPrintSoa.addEventListener('click', () => {
+                window.print();
+            });
+
+            btnSavePdf.addEventListener('click', () => {
+                window.print();
+            });
+
+            btnClear.addEventListener('click', () => {
+                inputs.soaDate.value = '';
+                inputs.customerId.value = '';
+                inputs.customerName.value = '';
+                inputs.customerAddressStreet.value = '';
+                inputs.customerAddressMunicipality.value = '';
+                inputs.servicePlan.value = '';
+                chargeRows = [];
+                renderChargeRows();
+                updatePreview();
+            });
+
+            updatePreview();
+        });
+    </script>
+</body>
+</html>
