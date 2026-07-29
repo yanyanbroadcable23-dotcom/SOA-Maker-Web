@@ -34,7 +34,7 @@
                 height: 11.69in !important;
                 overflow: hidden !important;
             }
-            .no-print { display: none; }
+            .no-print { display: none !important; }
             .print-area {
                 position: absolute;
                 top: 0;
@@ -94,17 +94,20 @@
         }
     </style>
 </head>
-<body class="bg-gray-100 flex flex-col h-screen">
+<body class="bg-gray-100 flex flex-col min-h-screen">
 
-    <div class="no-print bg-white py-2 px-4 shadow-md flex justify-between items-center">
-        <h1 class="text-2xl font-bold text-gray-700 flex items-center">
-            <img src="broad-logo.png" alt="Broad Company Logo" class="h-[45px] mr-2">
+    <div class="no-print bg-white py-3 px-4 shadow-md flex justify-between items-center">
+        <h1 class="text-xl md:text-2xl font-bold text-gray-700 flex items-center">
+            <img src="broad-logo.png" alt="Broad Company Logo" class="h-[35px] md:h-[45px] mr-2">
             SOA Maker
         </h1>
     </div>
 
-    <div class="flex flex-1 p-6 space-x-6 overflow-hidden">
-        <div class="no-print w-1/3 bg-white p-6 rounded-lg shadow-lg overflow-y-auto">
+    <!-- Main Container: Stacks vertically on mobile, side-by-side on desktop -->
+    <div class="flex flex-col lg:flex-row flex-1 p-3 md:p-6 lg:space-x-6 space-y-6 lg:space-y-0 overflow-visible lg:overflow-hidden">
+        
+        <!-- Input Form Section -->
+        <div class="no-print w-full lg:w-1/3 bg-white p-4 md:p-6 rounded-lg shadow-lg lg:overflow-y-auto">
             <h2 class="text-xl font-semibold mb-4 text-gray-800">Enter SOA Details</h2>
             <div class="space-y-3">
                 <p class="font-bold text-gray-700">Company Details (Fixed):</p>
@@ -136,7 +139,7 @@
                 <button id="add-current-bill-row" class="w-full bg-green-500 text-white px-4 py-2 rounded-md shadow hover:bg-green-600 transition duration-200 mt-2">Add Current Bill</button>
                 <hr class="my-4 border-gray-200">
 
-                <div class="flex space-x-2 pt-4">
+                <div class="flex flex-col sm:flex-row space-y-2 sm:space-y-0 sm:space-x-2 pt-4">
                     <button id="btn-print-soa" class="flex-1 bg-green-500 text-white px-4 py-2 rounded-md shadow hover:bg-green-600 transition duration-200">Print SOA</button>
                     <button id="btn-save-pdf" class="flex-1 bg-blue-600 text-white px-4 py-2 rounded-md shadow hover:bg-blue-700 transition duration-200">Save as PDF</button>
                     <button id="btn-clear" class="flex-1 bg-red-500 text-white px-4 py-2 rounded-md shadow hover:bg-red-600 transition duration-200">Clear Form</button>
@@ -156,15 +159,34 @@
             </div>
         </div>
 
-        <div class="flex-1 flex items-center justify-center p-4">
+        <!-- Preview Section: Scales down gracefully for phones -->
+        <div class="w-full lg:flex-1 flex items-center justify-center p-2 overflow-x-auto">
             <div id="soa-preview"
                  class="print-area bg-white w-[8.27in] h-[11.69in] shadow-xl border border-gray-300 text-gray-800 leading-normal preview-mode"
-                 style="font-family: 'Inter', sans-serif; font-size: 9.5pt; padding: 0.1in; transform: scale(0.8); transform-origin: center center;">
+                 style="font-family: 'Inter', sans-serif; font-size: 9.5pt; padding: 0.1in; transform: scale(0.55); transform-origin: top center;"
+                 data-scale-desktop="0.8">
             </div>
         </div>
     </div>
 
     <script>
+        // Adjust preview scale dynamically based on screen width for optimal mobile viewing
+        function adjustPreviewScale() {
+            const preview = document.getElementById('soa-preview');
+            if (window.innerWidth < 640) {
+                preview.style.transform = 'scale(0.42)';
+                preview.style.marginBottom = '-220px'; // Recovers layout height spacing on small screens
+            } else if (window.innerWidth < 1024) {
+                preview.style.transform = 'scale(0.65)';
+                preview.style.marginBottom = '-110px';
+            } else {
+                preview.style.transform = 'scale(0.8)';
+                preview.style.marginBottom = '0px';
+            }
+        }
+        window.addEventListener('resize', adjustPreviewScale);
+        window.addEventListener('DOMContentLoaded', adjustPreviewScale);
+
         document.addEventListener('DOMContentLoaded', () => {
             const inputs = {
                 soaDate: document.getElementById('input-soa-date'),
