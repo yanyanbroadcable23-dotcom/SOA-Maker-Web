@@ -159,7 +159,7 @@
             </div>
         </div>
 
-        <!-- Preview Section: Scales down gracefully for phones -->
+        <!-- Preview Section: Optimized scale for phones -->
         <div class="w-full lg:flex-1 flex items-center justify-center p-2 overflow-x-auto">
             <div id="soa-preview"
                  class="print-area bg-white w-[8.27in] h-[11.69in] shadow-xl border border-gray-300 text-gray-800 leading-normal preview-mode"
@@ -170,15 +170,15 @@
     </div>
 
     <script>
-        // Adjust preview scale dynamically based on screen width for optimal mobile viewing
+        // Adjusted mobile preview scaling for better legibility on phones
         function adjustPreviewScale() {
             const preview = document.getElementById('soa-preview');
             if (window.innerWidth < 640) {
-                preview.style.transform = 'scale(0.42)';
-                preview.style.marginBottom = '-220px'; // Recovers layout height spacing on small screens
+                preview.style.transform = 'scale(0.55)';
+                preview.style.marginBottom = '-140px'; 
             } else if (window.innerWidth < 1024) {
-                preview.style.transform = 'scale(0.65)';
-                preview.style.marginBottom = '-110px';
+                preview.style.transform = 'scale(0.70)';
+                preview.style.marginBottom = '-70px';
             } else {
                 preview.style.transform = 'scale(0.8)';
                 preview.style.marginBottom = '0px';
